@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manigandan — Portfolio & Professional Journey</title>
+  <meta name="description" content="Manigandan — 3D SaaS developer, interaction designer and Webflow enthusiast. Portfolio showcasing skills, projects and professional learning journey." />
+  <style>
+    :root{
+      --bg:#070707;
+      --card:#0f0f12;
+      --muted:#9aa0a6;
+      --accent:#ff4db6;
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;background:var(--bg);color:#e6e6e6;margin:0}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:12px;display:flex;justify-content:center;z-index:30}
+    nav{width:calc(100% - 48px);max-width:var(--max-width);backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:10px 18px;border-radius:14px;display:flex;align-items:center;gap:18px}
+    .logo{font-weight:700;letter-spacing:0.6px}
+    .nav-links{margin-left:auto;display:flex;gap:12px}
+    .nav-links a{padding:8px 12px;border-radius:10px;font-size:14px;color:var(--muted)}
+    .nav-links a:hover{color:#fff;background:linear-gradient(90deg, rgba(255,77,182,0.08), rgba(255,77,182,0.03));box-shadow:0 6px 18px rgba(255,77,182,0.03)}
+
+    main{max-width:var(--max-width);margin:48px auto;padding:20px}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+    .intro h1{font-size:40px;margin:0 0 10px 0;line-height:1.02}
+    .eyebrow{color:var(--accent);font-weight:600;font-size:13px;margin-bottom:12px}
+    .intro p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{background:linear-gradient(90deg,var(--accent),#ff79c8);color:#08060a;padding:10px 14px;border-radius:10px;font-weight:700}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:14px}
+    .avatar{width:160px;height:160px;border-radius:18px;background:linear-gradient(135deg,#23112a,#1b1b1f);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .skill{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    section{margin-top:44px}
+    h2.section-title{font-size:20px;margin:0 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:var(--card);padding:18px;border-radius:12px}
+    .muted{color:var(--muted)}
+
+    /* timeline */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .event{display:flex;gap:14px}
+    .event .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
+    .event .body{color:var(--muted)}
+
+    /* projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .project{position:relative;overflow:hidden;border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.02)}
+    .project h3{margin:0 0 8px}
+    .project p{margin:0 0 12px;color:var(--muted)}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form .row{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:#fff}
+    textarea{min-height:140px}
+
+    footer{margin:48px 0 120px 0;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .projects-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      nav{padding:8px}
+      .intro h1{font-size:28px}
+      .avatar{width:120px;height:120px;font-size:36px}
+    }
+
+    /* subtle float animation */
+    .float{animation:floaty 6s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)} }
+
+    /* bloom effect on card hover */
+    .project::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,77,182,0.06), transparent 10%);transition:opacity .3s;opacity:0}
+    .project:hover::after{opacity:1}
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">MANIGANDAN</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / HOME -->
+    <section id="home" class="hero">
+      <div class="intro">
+        <div class="eyebrow">3D SaaS · Interaction Design · Webflow & Front-end</div>
+        <h1>Hi, I’m Manigandan — I build playful, high-converting web interactions.</h1>
+        <p>I design and develop polished 3D and interactive experiences for web designers, agencies and product teams. I love turning complex ideas into delightful, finger-friendly interfaces that feel magical and scale to business goals.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See projects</a>
+          <a class="btn ghost" href="mailto:your.email@example.com">Hire / Contact</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Quick pitch — I help design agencies add premium 3D interactions & demos that increase conversion and client delight.</div>
+      </div>
+
+      <aside class="profile-card float">
+        <div class="avatar">M</div>
+        <div style="text-align:center">
+          <div style="font-weight:700">Manigandan</div>
+          <div class="muted" style="font-size:13px">3D SaaS Developer · Interaction Designer</div>
+        </div>
+        <div class="skills">
+          <div class="skill">Webflow</div>
+          <div class="skill">Three.js</div>
+          <div class="skill">Spline</div>
+          <div class="skill">GSAP</div>
+          <div class="skill">HTML/CSS</div>
+          <div class="skill">UX Strategy</div>
+        </div>
+        <div style="width:100%;display:flex;gap:8px">
+          <a class="btn" href="#contact" style="width:100%;text-align:center">Book a chat</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About me</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>My journey so far</h3>
+          <p class="muted">I started exploring interactive web design in the early days of Webflow and gradually moved into building 3D demos and micro-interactions. Over time I created tools and effects that help agencies showcase products better. My work balances polish with performance to make sure animations don’t just look good — they convert.</p>
+        </div>
+
+        <div class="card">
+          <h3>How I work</h3>
+          <p class="muted">I prefer a rapid-prototype-first approach: sketch -> prototype -> test -> ship. I collaborate closely with product designers to ensure interactions support goals. I code lightweight, maintainable components and document them so teams can reuse them across pages.</p>
+        </div>
+
+        <div class="card">
+          <h3>Skills & tools</h3>
+          <ul class="muted" style="margin:8px 0 0;padding-left:18px">
+            <li>HTML & modern CSS (responsive & accessible)</li>
+            <li>Webflow — production-ready sites & CMS flows</li>
+            <li>Three.js, Spline, and glTF pipelines</li>
+            <li>GSAP for fine-grained UI motion</li>
+            <li>UI/UX strategy and conversion-focused design</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="card">
+        <h3>Professional learning highlights</h3>
+        <div class="timeline">
+          <div class="event">
+            <div class="dot"></div>
+            <div class="body"><strong>2021 — Foundational Web Animations</strong><div class="muted">Learned GSAP, transitions and performance-first animation patterns.</div></div>
+          </div>
+          <div class="event">
+            <div class="dot"></div>
+            <div class="body"><strong>2022 — 3D on the web</strong><div class="muted">Built several interactive product demos using Three.js and Spline; optimized glTF workflows.</div></div>
+          </div>
+          <div class="event">
+            <div class="dot"></div>
+            <div class="body"><strong>2023 — Product & Agency collaborations</strong><div class="muted">Worked with design agencies to integrate 3D experiences into marketing funnels.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Selected projects</h2>
+      <p class="muted">A curated selection of projects that show my strengths: demo-driven design, interactive visuals and measurable outcomes.</p>
+
+      <div class="projects-grid" style="margin-top:14px">
+        <article class="project" onmousemove="--mx:event.clientX; --my:event.clientY;" style="--mx:50%;--my:50%">
+          <h3>3D Product Demo — Interactive Configurator</h3>
+          <p class="muted">A responsive 3D configurator that lets users customize product materials and colors, built with Three.js and a lightweight UI layer. Increased demo-to-lead conversions by improving product comprehension.</p>
+          <div class="tags"><span class="tag">Three.js</span><span class="tag">glTF</span><span class="tag">Conversion</span></div>
+        </article>
+
+        <article class="project">
+          <h3>SaaS Landing with 3D Hero</h3>
+          <p class="muted">An attention-grabbing landing page featuring a 3D hero scene with subtle animations and a sample interaction to preview product features. Emphasis on fast-loading 3D assets and accessibility.</p>
+          <div class="tags"><span class="tag">Webflow</span><span class="tag">Spline</span><span class="tag">Performance</span></div>
+        </article>
+
+        <article class="project">
+          <h3>Micro-interactions Kit</h3>
+          <p class="muted">A library of reusable micro-interactions (hover, focus, loading states) designed to be plug-and-play for Webflow and static sites. Documented with examples to help engineers adopt quickly.</p>
+          <div class="tags"><span class="tag">GSAP</span><span class="tag">UI Kit</span></div>
+        </article>
+
+        <article class="project">
+          <h3>Virtual Tour — Real Estate</h3>
+          <p class="muted">A walkthrough experience that combines floor-level 3D scenes and camera navigation. Built for both desktop and mobile browsers with careful attention to movement comfort and controls.</p>
+          <div class="tags"><span class="tag">VR</span><span class="tag">UX</span></div>
+        </article>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px">
+        <a class="btn" href="#contact">Work with me</a>
+        <a class="btn ghost" href="#" onclick="window.open('resume.pdf','_blank')">Download resume</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="muted">Interested in collaborating or have a project idea? Send a quick note — I usually reply within a couple of business days.</p>
+
+      <div class="contact-grid" style="margin-top:14px">
+        <div class="card">
+          <form action="mailto:your.email@example.com" method="post" enctype="text/plain">
+            <div class="row">
+              <label class="muted">Your name</label>
+              <input type="text" name="name" placeholder="Jane Doe" required>
+            </div>
+            <div class="row">
+              <label class="muted">Email</label>
+              <input type="email" name="email" placeholder="you@domain.com" required>
+            </div>
+            <div class="row">
+              <label class="muted">Message</label>
+              <textarea name="message" placeholder="Tell me about the project or what you want to build"></textarea>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button type="submit" class="btn">Send</button>
+              <a class="btn ghost" href="mailto:your.email@example.com">Or email me</a>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3>Other ways to reach me</h3>
+          <p class="muted">LinkedIn: <a href="#">linkedin.com/in/yourprofile</a><br>Twitter: <a href="#">@yourhandle</a><br>Location: Chennai, India</p>
+          <div style="margin-top:16px">
+            <h4 style="margin:0 0 8px">Availability</h4>
+            <p class="muted" style="margin:0">Open for freelance and part-time collaborations. I enjoy short, focused projects and long-term partnerships.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="margin-top:30px">© <span id="year"></span> Manigandan — Built with ❤️ · View source: single-file HTML</div>
+    </footer>
+  </main>
+
+  <script>
+    // small helpers (still a single-file HTML)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // lightweight mouse bloom for project cards (pure CSS fallback used above; this adds pointer coords)
+    document.querySelectorAll('.project').forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = ((e.clientX - r.left)/r.width)*100 + '%';
+        var y = ((e.clientY - r.top)/r.height)*100 + '%';
+        card.style.setProperty('--mx', x);
+        card.style.setProperty('--my', y);
+      });
+    });
+  </script>
+</body>
+</html>
